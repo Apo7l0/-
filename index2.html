@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявка</title>
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-title: #0f172a;
+      --text-subtitle: #64748b;
+      --text-label: #334155;
+      --border-input: #cbd5e1;
+      --bg-input: #ffffff;
+      --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --toggle-bg: #e2e8f0;
+      --toggle-text: #0f172a;
+      --toggle-border: #cbd5e1;
+    }
+
+    body.dark {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f1f5f9;
+      --text-title: #f8fafc;
+      --text-subtitle: #94a3b8;
+      --text-label: #cbd5e1;
+      --border-input: #334155;
+      --bg-input: #0f172a;
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      --toggle-bg: #334155;
+      --toggle-text: #f8fafc;
+      --toggle-border: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-body);
+      padding: 20px;
+      color: var(--text-main);
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .card {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 420px;
+      padding: 36px 32px;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      transition: background-color 0.25s, box-shadow 0.25s;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 0;
+      color: var(--text-title);
+    }
+
+    .theme-toggle {
+      width: auto;
+      padding: 6px 12px;
+      margin-top: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--toggle-text);
+      background-color: var(--toggle-bg);
+      border: 1px solid var(--toggle-border);
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+    }
+
+    .theme-toggle:hover {
+      opacity: 0.88;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-subtitle);
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-label);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      color: var(--text-main);
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.25s, color 0.25s;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 13px;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #1d4ed8;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      display: none;
+    }
+
+    .status.error {
+      display: block;
+      background-color: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .status.success {
+      display: block;
+      background-color: #f0fdf4;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <div class="card-header">
+      <h1>Заявка</h1>
+      <button type="button" id="themeToggle" class="theme-toggle" aria-label="Переключить тему">🌙 Тёмная тема</button>
+    </div>
+    <p class="subtitle">Оставьте свои контакты, и мы свяжемся с вами в ближайшее время.</p>
+
+    <form id="leadForm" novalidate>
+      <div class="form-group">
+        <label for="nameInput">Имя</label>
+        <input type="text" id="nameInput" placeholder="Алексей" autocomplete="name">
+      </div>
+
+      <div class="form-group">
+        <label for="phoneInput">Телефон</label>
+        <input type="tel" id="phoneInput" placeholder="+7 (707) 777 - 77 - 77" maxlength="22" autocomplete="tel">
+      </div>
+
+      <div class="form-group">
+        <label for="emailInput">Электронная почта</label>
+        <input type="email" id="emailInput" placeholder="name@example.com" autocomplete="email">
+      </div>
+
+      <button type="submit">Отправить</button>
+    </form>
+
+    <div id="statusBox" class="status" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+
+    themeToggle.addEventListener('click', function() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+    });
+
+    const form = document.getElementById('leadForm');
+    const nameInput = document.getElementById('nameInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const emailInput = document.getElementById('emailInput');
+    const statusBox = document.getElementById('statusBox');
+
+    // 1 & 4. Фильтрация ввода имени (только буквы кириллицы/латиницы, без цифр/знаков) + автозаглавная первая буква
+    nameInput.addEventListener('input', function() {
+      let cleaned = this.value.replace(/[^a-zA-Zа-яА-ЯёЁ]/g, '');
+      if (cleaned.length > 0) {
+        cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+      }
+      this.value = cleaned;
+    });
+
+    // 2 & 3. Фильтрация букв и автоматическое форматирование телефона: +7 (XXX) XXX - XX - XX
+    phoneInput.addEventListener('input', function(e) {
+      // Оставляем только цифры
+      let digits = this.value.replace(/\D/g, '');
+
+      // Если пользователь стер все символы
+      if (!digits) {
+        this.value = '';
+        return;
+      }
+
+      // Нормализуем первую цифру (8 -> 7, если ввели сразу 707 -> подставляем 7 в начало)
+      if (digits[0] === '8') {
+        digits = '7' + digits.slice(1);
+      } else if (digits[0] !== '7') {
+        digits = '7' + digits;
+      }
+
+      // Ограничиваем 11 цифрами (код страны + 10 цифр номера)
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7';
+      if (digits.length > 1) {
+        formatted += ' (' + digits.slice(1, 4);
+      }
+      if (digits.length >= 4) {
+        formatted += ')';
+      }
+      if (digits.length > 4) {
+        formatted += ' ' + digits.slice(4, 7);
+      }
+      if (digits.length > 7) {
+        formatted += ' - ' + digits.slice(7, 9);
+      }
+      if (digits.length > 9) {
+        formatted += ' - ' + digits.slice(9, 11);
+      }
+
+      this.value = formatted;
+    });
+
+    // При фокусе на пустое поле телефона сразу подставляем "+7 ("
+    phoneInput.addEventListener('focus', function() {
+      if (!this.value) {
+        this.value = '+7 (';
+      }
+    });
+
+    // Если ушли с поля и ничего не ввели кроме "+7 (", очищаем
+    phoneInput.addEventListener('blur', function() {
+      if (this.value === '+7 (' || this.value === '+7') {
+        this.value = '';
+      }
+    });
+
+    // Разрешаем ввод email только на латинице (и допустимых символов email), блокируем кириллицу и пробелы
+    emailInput.addEventListener('input', function() {
+      this.value = this.value.replace(/[^a-zA-Z0-9@._%+-]/g, '');
+    });
+
+    function showStatus(text, type) {
+      statusBox.textContent = text;
+      statusBox.className = 'status ' + type;
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!name || !phone || !email) {
+        showStatus('Заполните поля', 'error');
+        return;
+      }
+
+      // Проверка имени: первая буква заглавная, далее только буквы
+      const nameRegex = /^[A-ZА-ЯЁ][a-zA-Zа-яА-ЯёЁ]*$/;
+      if (!nameRegex.test(name)) {
+        showStatus('Имя должно начинаться с большой буквы и содержать только буквы', 'error');
+        return;
+      }
+
+      // Проверка телефона: строгий формат +7 (XXX) XXX - XX - XX
+      const phoneRegex = /^\+7 \(\d{3}\) \d{3} - \d{2} - \d{2}$/;
+      if (!phoneRegex.test(phone)) {
+        showStatus('Введите номер в формате +7 (707) 777 - 77 - 77', 'error');
+        return;
+      }
+
+      // Проверка рабочей электронной почты только на латинице с "@" и доменом
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) {
+        showStatus('Введите корректную электронную почту на латинице (например, name@example.com)', 'error');
+        return;
+      }
+
+      showStatus('Заявка принята', 'success');
+
+      nameInput.value = '';
+      phoneInput.value = '';
+      emailInput.value = '';
+    });
+  </script>
+
+</body>
+</html>
